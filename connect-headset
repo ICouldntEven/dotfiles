@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+
+import subprocess
+
+try:
+  #result = subprocess.run(['bluetoothctl', 'devices'], capture_output=True, text=True)
+  #output = result.stdout
+  #print(output.split("\n")[:-1])
+  #first_headset = output.split("\n")[:-1][0].split(" ")[1]
+  _ = subprocess.run(['bluetoothctl', 'connect', '84:D3:52:E3:F3:0F'])
+except subprocess.CalledProcessError as e:
+  print(f"Error executing command: {e}")
+  print(f"Stderr: {e.stderr}")
+

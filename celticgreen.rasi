@@ -1,0 +1,156 @@
+* {
+    background:        #080e08B3;
+    background-alt:    #10402CB3;
+    foreground:        #19441d;
+    selected:          #14a07a;
+    selected-text:     #d0e20c;
+    urgent:            #8b0101;
+    placeholder:       #104974;
+    border:            #192117B3;
+}
+
+configuration {
+    kb-accept-entry: "alt+space";
+    modi: "drun,run,window";
+    show-icons: true;
+    drun-display-format: "{name}";
+    display-drun: "App";
+    display-run: "Run";
+    display-window: "Window";
+    font: "DepartureMonoNerdFont-Regular 10px";
+}
+
+window {
+    transparency: "real";
+    location: center;
+    anchor: center;
+    fullscreen: false;
+    width: 900px;
+    border: 2px;
+    border-color: @border;
+    border-radius: 15px;
+    background-color: @background;
+}
+mainbox {
+    spacing: 10px;
+    padding: 30px;
+    background-color: transparent;
+    children: [ "inputbar", "message", "listview", "mode-switcher" ];
+}
+
+inputbar {
+    spacing: 10px;
+    padding: 10px;
+    border: 0px 2px 2px 0px;
+    border-radius: 10px;
+    border-color: @selected;
+    background-color: @background-alt;
+    text-color: @foreground;
+    children: [ "textbox-prompt-colon", "entry" ];
+}
+
+textbox-prompt-colon, prompt, entry {
+    background-color: inherit;
+    text-color: inherit;
+}
+
+entry {
+    placeholder: "Search...";
+    placeholder-color: @placeholder;
+    cursor: text;
+}
+
+listview {
+    lines: 7;
+    background-color: transparent;
+    text-color: @foreground;
+    fixed-height: true;
+    spacing: 5px;
+}
+
+element {
+    spacing: 10px;
+    padding: 6px;
+    background-color: transparent;
+    text-color: @foreground;
+    border-radius: 10px;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: @background;
+    text-color: @foreground;
+}
+
+element selected.normal {
+    background-color: @background-alt;
+    text-color: @selected-text;
+    border: 2px;
+    border-color: @selected;
+    border-radius: 10px;
+}
+
+element selected.urgent {
+    background-color: @background-alt;
+    text-color: @urgent;
+    border: 2px;
+    border-color:  @urgent;
+    border-radius: 10px;
+}
+
+element-icon {
+    size: 24px;
+    background-color: transparent;
+    text-color: inherit;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    highlight: inherit;
+    vertical-align: 0.5;
+    horizontal-align: 0.0;
+}
+
+mode-switcher {
+    spacing: 10px;
+    padding: 0px 250px;
+    background-color: transparent;
+    text-color: @foreground;
+}
+
+button {
+    padding: 10px;
+    border-radius: 10px;
+    background-color: @background-alt;
+    text-color: @foreground;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 11px;
+}
+
+button selected {
+    background-color: @background;
+    text-color: @selected-text;
+    border: 2px;
+    border-color: @selected;
+    border-radius: 10px;
+}
+
+button selected {
+    background-color: @selected;
+    text-color: @selected-text;
+}
+
+message {
+    padding: 10px;
+    border-radius: 0px;
+    background-color: @background-alt;
+    text-color: @foreground;
+}
+
+error-message {
+    padding: 30px;
+    background-color: @background;
+    text-color: @foreground;
+}
